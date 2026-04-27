@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário Branddi 2026</title>
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  CALENDÁRIO BRANDDI 2026 — versão embed-ready            ║
+  ║  • Hospede este arquivo no GitHub Pages (gratuito)       ║
+  ║  • Não contém X-Frame-Options restritivo                 ║
+  ║  • Compatível com Google Sites, Notion, iframes          ║
+  ║                                                          ║
+  ║  COMO INCORPORAR:                                        ║
+  ║  <iframe                                                 ║
+  ║    src="https://SEU-USUARIO.github.io/SEU-REPO/..."     ║
+  ║    width="100%" height="700"                             ║
+  ║    style="border:none;border-radius:12px"                ║
+  ║    allowfullscreen>                                      ║
+  ║  </iframe>                                               ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  TIPOS DE EVENTO:
+  h    → Feriado nacional       (vermelho)
+  r    → Recesso empresa        (laranja)
+  v    → Férias colaborador     (ciano)
+  do   → Day off                (roxo)
+  bday → Dayoff de Aniversário  (roxo — igual ao day off)
+  off  → Off / folga            (rosa)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:     #0b1929;
+  --navy-mid: #0f2236;
+  --navy-card:#152d47;
+  --navy-low: #0d1f33;
+  --border:   #1f3d5e;
+  --border-s: #172f49;
+  --text:     #deeeff;
+  --text-sub: #7aaac8;
+  --text-dim: #3d6080;
+  --cyan:     #2cc8ec;
+
+  /* ── Event palette ─────────────────────────
+     h    = holiday  → red
+     r    = recess   → orange
+     v    = vacation → cyan
+     do   = day off  → purple   ← SAME as bday
+     bday = birthday dayoff → purple (same as do)
+     off  = folga/off → pink
+  ─────────────────────────────────────────── */
+  --c-h:    #ff4f4f;
+  --c-r:    #ff9c38;
+  --c-v:    #2cc8ec;
+  --c-do:   #b97bff;
+  --c-bday: #b97bff;   /* identical to do */
+  --c-off:  #f06292;   /* pink */
+  --c-corp: #34c97a;   /* green — evento corporativo */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ═══ HEADER ══════════════════════════ */
+header {
+  background: var(--navy-mid);
+  border-bottom: 2px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.hd-brand { display:flex; align-items:center; gap:12px; }
+.hd-icon  {
+  width:38px; height:38px; border-radius:9px;
+  background: var(--cyan);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.hd-icon svg { width:22px; height:22px; }
+.hd-name {
+  font-size:1.15rem; font-weight:800;
+  color:#fff; letter-spacing:-0.02em; line-height:1.1;
+}
+.hd-name span { color: var(--cyan); }
+.hd-sub  { font-size:0.72rem; color:var(--text-sub); margin-top:3px; }
+
+.hd-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+.ctag {
+  display:flex; align-items:center; gap:8px;
+  background:rgba(44,200,236,.14); border:1.5px solid var(--cyan);
+  color:var(--cyan); padding:6px 13px; border-radius:20px;
+  font-size:0.78rem; font-weight:700;
+}
+.ctag button {
+  background:none; border:none; color:var(--cyan);
+  cursor:pointer; font-size:1rem; line-height:1; padding:0; opacity:.7;
+  transition:opacity .15s;
+}
+.ctag button:hover { opacity:1; }
+
+select.sel {
+  background: var(--navy-card);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 8px 36px 8px 13px;
+  border-radius: 8px;
+  font-family:'Inter',sans-serif; font-size:0.84rem; font-weight:500;
+  cursor:pointer; appearance:none; min-width:210px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%232cc8ec' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center;
+  transition:border-color .2s;
+}
+select.sel option { background:#0f2236; color:#deeeff; }
+select.sel:hover, select.sel:focus { border-color:var(--cyan); outline:none; }
+
+/* ═══ LEGEND ══════════════════════════ */
+.legend {
+  display:flex; flex-wrap:wrap; align-items:center;
+  gap:6px 20px;
+  background:var(--navy-mid); border:1px solid var(--border-s);
+  border-radius:10px; padding:11px 20px;
+  margin:16px 22px 0;
+}
+.leg-ttl {
+  width:100%; font-size:0.61rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.12em; color:var(--text-dim); margin-bottom:2px;
+}
+.leg-i { display:flex; align-items:center; gap:7px; font-size:0.79rem; font-weight:500; color:var(--text-sub); }
+.leg-p { width:12px; height:12px; border-radius:3px; flex-shrink:0; }
+
+/* ═══ MAIN ═════════════════════════════ */
+main { padding:16px 22px 48px; }
+
+/* ═══ ANNUAL ═══════════════════════════ */
+#av { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+@media(max-width:1100px){ #av{grid-template-columns:repeat(3,1fr);} }
+@media(max-width:760px) { #av{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:460px) { #av{grid-template-columns:1fr;} }
+
+.mc {
+  background:var(--navy-card); border:1.5px solid var(--border-s);
+  border-radius:10px; padding:13px 11px 11px;
+  cursor:pointer; transition:border-color .2s, transform .18s, box-shadow .18s;
+}
+.mc:hover {
+  border-color:var(--cyan); transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 1px var(--cyan);
+}
+.mc-ttl {
+  font-size:0.76rem; font-weight:700; color:var(--cyan);
+  text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;
+}
+
+/* vacation badge */
+.vbadge {
+  display:inline-flex; align-items:center; gap:5px;
+  background:rgba(44,200,236,.12); border:1px solid rgba(44,200,236,.35);
+  color:var(--cyan); font-size:0.62rem; font-weight:700;
+  padding:3px 8px; border-radius:20px; margin-bottom:8px;
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  cursor:default; transition:background .15s;
+}
+.vbadge:hover { background:rgba(44,200,236,.22); }
+
+.mg  { display:grid; grid-template-columns:repeat(7,1fr); gap:1.5px; }
+.mdw { text-align:center; font-size:.52rem; font-weight:700; color:var(--text-dim); padding-bottom:4px; }
+.md  { text-align:center; font-size:.65rem; font-weight:500; color:var(--text-sub); padding:2px 0; border-radius:3px; line-height:1.55; }
+.md.e  { visibility:hidden; }
+.md.su { color:#ff7070; }
+.md.sa { color:#6aacdc; }
+.md.td { outline:2px solid var(--cyan); outline-offset:-1px; color:var(--cyan); font-weight:700; }
+
+/* mini day event colours — applied dynamically via JS inline style */
+.md.has-ev { font-weight:700; }
+
+/* ═══ MONTHLY ══════════════════════════ */
+#mv { display:none; }
+
+.mhdr {
+  display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap;
+}
+.btn-b, .btn-n {
+  background:var(--navy-card); border:1.5px solid var(--border);
+  color:var(--text); padding:8px 15px; border-radius:8px;
+  font-family:'Inter',sans-serif; font-size:0.84rem; font-weight:600;
+  cursor:pointer; transition:all .18s; white-space:nowrap;
+}
+.btn-b:hover,.btn-n:hover { background:var(--cyan); color:#071828; border-color:var(--cyan); }
+.mttl {
+  font-size:1.8rem; font-weight:800; color:#fff;
+  letter-spacing:-.03em; flex:1;
+}
+.mttl em { color:var(--cyan); font-style:normal; }
+.navg { display:flex; gap:6px; margin-left:auto; }
+
+.mgw {
+  background:var(--navy-card); border:1.5px solid var(--border);
+  border-radius:10px; overflow:hidden; box-shadow:0 6px 28px rgba(0,0,0,.5);
+}
+.mdr {
+  display:grid; grid-template-columns:repeat(7,1fr);
+  background:#071828; border-bottom:2px solid var(--border);
+}
+.mdc {
+  text-align:center; padding:11px 4px;
+  font-size:.69rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--text-sub);
+}
+.mdc:first-child { color:#ff7070; }
+.mdc:last-child  { color:#6aacdc; }
+
+.mgrid { display:grid; grid-template-columns:repeat(7,1fr); }
+.mday  {
+  border-right:1px solid var(--border-s); border-bottom:1px solid var(--border-s);
+  min-height:96px; padding:8px 9px 7px; transition:background .12s;
+}
+.mday:nth-child(7n) { border-right:none; }
+.mday.emp { background:rgba(0,0,0,.18); }
+
+.dn {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:27px; height:27px; border-radius:50%;
+  font-size:.86rem; font-weight:600; color:var(--text-sub); margin-bottom:4px;
+}
+.mday.tod  .dn { background:var(--cyan); color:#071828; font-weight:800; }
+.mday.s-su .dn { color:#ff7070; }
+.mday.s-sa .dn { color:#6aacdc; }
+
+/* monthly day bg — applied dynamically via JS inline style (multi-color split) */
+.mday.has-ev { border-left: none; }  /* border-left also set dynamically */
+
+/* chips */
+.cps { display:flex; flex-direction:column; gap:3px; }
+.cp  {
+  font-size:.62rem; font-weight:700; padding:3px 7px; border-radius:4px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;
+}
+.cp.h    { background:var(--c-h);    color:#fff;    }
+.cp.r    { background:var(--c-r);    color:#071828; }
+.cp.v    { background:var(--c-v);    color:#071828; }
+.cp.do   { background:var(--c-do);   color:#fff;    }
+.cp.bday { background:var(--c-bday); color:#fff;    }  /* purple = same as do */
+.cp.off  { background:var(--c-off);  color:#fff;    }  /* pink   */
+.cp.corp { background:var(--c-corp); color:#071828; }  /* green — evento corporativo */
+
+/* filter highlight / dim */
+body.hf .cp.v:not(.hl),
+body.hf .cp.do:not(.hl),
+body.hf .cp.bday:not(.hl),
+body.hf .cp.off:not(.hl)  { opacity:.3; filter:saturate(.2); }
+body.hf .md.has-ev:not(.hld) { opacity:.25; filter:saturate(.15); }
+.cp.v.hl,.cp.do.hl,.cp.bday.hl,.cp.off.hl { outline:2px solid #fff; outline-offset:1px; }
+
+/* ═══ TOOLTIP ══════════════════════════ */
+#tt {
+  position:fixed; background:#071828;
+  border:1px solid var(--cyan); color:var(--text);
+  font-size:.77rem; font-weight:500;
+  padding:9px 14px; border-radius:8px;
+  pointer-events:none; z-index:9999;
+  opacity:0; transition:opacity .15s;
+  max-width:260px; line-height:1.65;
+  box-shadow:0 8px 26px rgba(0,0,0,.65);
+  white-space:pre-line;
+}
+#tt.show { opacity:1; }
+</style>
+</head>
+<body>
+<div id="tt"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="hd-brand">
+    <div class="hd-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 8h5.5C12.4 8 14 9.6 14 11.5S12.4 15 10.5 15H5V8z" fill="#071828"/>
+        <path d="M5 8h5.5C12.4 8 14 9.6 14 11.5S12.4 15 10.5 15H5V8z" stroke="#071828" stroke-width=".5"/>
+        <rect x="4" y="7" width="10.5" height="9" rx="2.5" fill="#071828"/>
+        <path d="M4 8.5C4 7.67 4.67 7 5.5 7H11c2.2 0 4 1.8 4 4s-1.8 4-4 4H5.5C4.67 15 4 14.33 4 13.5V8.5z" fill="#071828" stroke="#071828"/>
+        <text x="12" y="17" font-size="7" fill="#071828" font-weight="900">b</text>
+      </svg>
+    </div>
+    <div>
+      <div class="hd-name"><span>branddi</span> &nbsp;·&nbsp; Calendário 2026</div>
+      <div class="hd-sub">Planejamento anual · Feriados, recessos e equipe</div>
+    </div>
+  </div>
+  <div class="hd-right">
+    <div id="tw"></div>
+    <select class="sel" id="csel">
+      <option value="">👥  Selecionar colaborador</option>
+      <option value="aline">Aline Costa</option>
+      <option value="amaore">Amaore Moises</option>
+      <option value="anapaula">Ana Paula Rodrigues</option>
+      <option value="anavitoria">Ana Vitória Sena</option>
+      <option value="beatriz">Beatriz Santos</option>
+      <option value="caroline">Caroline Macedo</option>
+      <option value="everton">Everton Marques</option>
+      <option value="giovanna">Giovanna Araujo</option>
+      <option value="helen">Helen Portugal</option>
+      <option value="igor">Igor Melauro</option>
+      <option value="julia">Julia Roschel</option>
+      <option value="juliacamargo">Julia Camargo</option>
+      <option value="keila">Keila Jaques</option>
+      <option value="laura">Laura Alves</option>
+      <option value="livia">Lívia Silva</option>
+      <option value="maria">Maria Eduarda</option>
+      <option value="railanne">Railanne Araujo</option>
+      <option value="yasmim">Yasmim Souza</option>
+    </select>
+  </div>
+</header>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="leg-ttl">Legenda</div>
+  <div class="leg-i"><div class="leg-p" style="background:#ff4f4f"></div>Feriado nacional</div>
+  <div class="leg-i"><div class="leg-p" style="background:#ff9c38"></div>Recesso da empresa</div>
+  <div class="leg-i"><div class="leg-p" style="background:#34c97a"></div>Evento corporativo</div>
+  <div class="leg-i"><div class="leg-p" style="background:#2cc8ec"></div>Férias do colaborador</div>
+  <div class="leg-i"><div class="leg-p" style="background:#b97bff"></div>Day off / Aniversário</div>
+  <div class="leg-i"><div class="leg-p" style="background:#f06292"></div>Off (folga)</div>
+</div>
+
+<main>
+  <div id="av"></div>
+  <div id="mv"></div>
+</main>
+
+<script>
+// ── CONSTANTS ────────────────────────────────────────────────────
+const MO=['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
+          'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const DW=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+// Feriados nacionais
+const HL={
+  '2026-01-01':'Ano Novo',
+  '2026-02-16':'Carnaval',
+  '2026-02-17':'Carnaval',
+  '2026-04-03':'Sexta-feira Santa',
+  '2026-04-21':'Tiradentes',
+  '2026-05-01':'Dia do Trabalho',
+  '2026-06-04':'Corpus Christi',
+  '2026-09-07':'Independência do Brasil',
+  '2026-10-12':'Nossa Senhora Aparecida',
+  '2026-11-02':'Finados',
+};
+
+// Recessos
+const RE={};
+RE['2026-02-18']='Recesso · Quarta-feira de Cinzas';
+(()=>{
+  for(let d=new Date(2026,11,21); d<=new Date(2027,0,1); d.setDate(d.getDate()+1))
+    RE[fk(d)]='Recesso de fim de ano';
+})();
+
+// Eventos corporativos (tipo corp — verde)
+const CE={};
+(()=>{
+  for(let d=new Date(2026,6,27); d<=new Date(2026,6,31); d.setDate(d.getDate()+1))
+    CE[fk(d)]='Fórum E-commerce';
+})();
+
+/*
+  COLABORADORES
+  ─────────────
+  v    : férias        [{s:'YYYY-MM-DD', e:'YYYY-MM-DD'}]
+  do   : day off       ['YYYY-MM-DD']
+  sp   : eventos especiais [{
+           date : 'YYYY-MM-DD',
+           type : 'bday' | 'off',   ← bday=roxo, off=rosa
+           lb   : 'texto no chip',
+           tip  : 'texto no tooltip'
+         }]
+
+  Para adicionar novos eventos: edite o array correspondente.
+*/
+const CO={
+  aline:       {name:'Aline Costa',          v:[], do:[], sp:[]},
+  amaore:      {name:'Amaore Moises',        v:[], do:[], sp:[]},
+  anapaula:    {name:'Ana Paula Rodrigues',  v:[], do:[], sp:[]},
+  anavitoria:  {name:'Ana Vitória Sena',     v:[], do:[], sp:[]},
+  beatriz:     {name:'Beatriz Santos',       v:[], do:[], sp:[]},
+  caroline:    {name:'Caroline Macedo',      v:[], do:[], sp:[]},
+  everton:     {name:'Everton Marques',      v:[], do:[], sp:[]},
+  giovanna:    {name:'Giovanna Araujo',      v:[], do:[], sp:[
+    {
+      date:'2026-04-17',
+      type:'bday',
+      lb:'Dayoff de Aniversário – Giovanna Araujo',
+      tip:'Giovanna Araujo\nDayoff de Aniversário\n17/04/2026',
+    },
+    {
+      date:'2026-04-20',
+      type:'off',
+      lb:'Off – Giovanna Araujo',
+      tip:'Giovanna Araujo\nOff (folga)\n20/04/2026',
+    },
+  ]},
+  helen:       {name:'Helen Portugal',       v:[], do:[], sp:[]},
+  igor:        {name:'Igor Melauro',         v:[], do:[], sp:[]},
+  julia:       {name:'Julia Roschel',        v:[{s:'2026-07-30',e:'2026-08-31'}], do:[], sp:[]},
+  juliacamargo:{name:'Julia Camargo',        v:[], do:[], sp:[]},
+  keila:       {name:'Keila Jaques',         v:[{s:'2026-05-11',e:'2026-05-20'}], do:['2026-05-21'], sp:[]},
+  laura:       {name:'Laura Alves',          v:[], do:[], sp:[]},
+  livia:       {name:'Lívia Silva',          v:[], do:[], sp:[]},
+  maria:       {name:'Maria Eduarda',        v:[], do:['2026-08-21'], sp:[]},
+  railanne:    {name:'Railanne Araujo',      v:[], do:[], sp:[]},
+  yasmim:      {name:'Yasmim Souza',         v:[], do:[], sp:[]},
+};
+
+// ── STATE ────────────────────────────────────────────────────────
+let ac=null, am=null;
+
+// ── HELPERS ──────────────────────────────────────────────────────
+function fk(d){ return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function k(y,m,d){ return `${y}-${p2(m+1)}-${p2(d)}`; }
+function p2(n){ return String(n).padStart(2,'0'); }
+const TODAY=fk(new Date());
+
+// All events for a specific day
+function evs(y,m,d){
+  const key=k(y,m,d), ev=[];
+  if(HL[key])  ev.push({t:'h',    lb:HL[key],  tip:HL[key]});
+  if(RE[key])  ev.push({t:'r',    lb:RE[key],  tip:RE[key]});
+  if(CE[key])  ev.push({t:'corp', lb:CE[key],  tip:`Evento corporativo\n${CE[key]}\n${key.slice(8)}/${key.slice(5,7)}/${key.slice(0,4)}`});
+
+  for(const id of Object.keys(CO)){
+    const c=CO[id], hl=(ac===id);
+    // Férias
+    for(const vac of c.v)
+      if(key>=vac.s && key<=vac.e)
+        ev.push({t:'v', lb:`Férias – ${c.name}`,
+          tip:`${c.name}\nFérias\n${key.slice(8)}/${key.slice(5,7)}/${key.slice(0,4)}`,
+          collab:id, highlight:hl});
+    // Day off
+    if(c.do.includes(key))
+      ev.push({t:'do', lb:`Day off – ${c.name}`,
+        tip:`${c.name}\nDay off\n${key.slice(8)}/${key.slice(5,7)}/${key.slice(0,4)}`,
+        collab:id, highlight:hl});
+    // Special events (bday → purple, off → pink)
+    for(const sp of (c.sp||[]))
+      if(sp.date===key)
+        ev.push({t: sp.type||'off', lb:sp.lb, tip:sp.tip||sp.lb, collab:id, highlight:hl});
+  }
+  return ev;
+}
+
+// Priority type for bg coloring
+function mt(ev){
+  const pri = ac
+    ? ['v','do','bday','off','corp','r','h']
+    : ['r','h','corp','v','do','bday','off'];
+  for(const t of pri){
+    const match = ac
+      ? ev.find(e=>e.t===t && e.highlight)
+      : ev.find(e=>e.t===t);
+    if(match) return match.t;
+  }
+  return null;
+}
+
+// ── TOOLTIP ──────────────────────────────────────────────────────
+const tt=document.getElementById('tt');
+document.addEventListener('mousemove',e=>{
+  tt.style.left=(e.clientX+16)+'px';
+  tt.style.top=(e.clientY-8)+'px';
+});
+const showT=s=>{ tt.textContent=s; tt.classList.add('show'); };
+const hideT=()=>tt.classList.remove('show');
+
+// ── VACATION BADGE (annual) ───────────────────────────────────────
+function vacsInMonth(y,m){
+  const ms=`${y}-${p2(m+1)}`;
+  const mS=`${ms}-01`, mE=`${y}-${p2(m+1)}-${p2(new Date(y,m+1,0).getDate())}`;
+  const out=[];
+  for(const id of Object.keys(CO)){
+    const c=CO[id];
+    for(const vac of c.v){
+      if(vac.s<=mE && vac.e>=mS){
+        const dS=vac.s>=mS ? parseInt(vac.s.slice(8)) : 1;
+        const dE=vac.e<=mE ? parseInt(vac.e.slice(8)) : new Date(y,m+1,0).getDate();
+        out.push({name:c.name, dS, dE, month:m+1});
+      }
+    }
+  }
+  return out;
+}
+
+// ── COLOUR MAP ────────────────────────────────────────────────────
+// Maps event type → {bg solid, bg alpha for tint, text colour, border}
+const CMAP = {
+  h:    { solid:'#ff4f4f', tint:'rgba(255,79,79,.15)',   text:'#fff',    border:'#ff4f4f' },
+  r:    { solid:'#ff9c38', tint:'rgba(255,156,56,.15)',  text:'#071828', border:'#ff9c38' },
+  corp: { solid:'#34c97a', tint:'rgba(52,201,122,.15)',  text:'#071828', border:'#34c97a' },
+  v:    { solid:'#2cc8ec', tint:'rgba(44,200,236,.15)',  text:'#071828', border:'#2cc8ec' },
+  do:   { solid:'#b97bff', tint:'rgba(185,123,255,.15)', text:'#fff',    border:'#b97bff' },
+  bday: { solid:'#b97bff', tint:'rgba(185,123,255,.15)', text:'#fff',    border:'#b97bff' },
+  off:  { solid:'#f06292', tint:'rgba(240,98,146,.15)',  text:'#fff',    border:'#f06292' },
+};
+
+// Unique ordered event types for a day (deduped)
+function uniqueTypes(ev){
+  const seen=new Set(), out=[];
+  for(const e of ev){ if(!seen.has(e.t)){ seen.add(e.t); out.push(e.t); } }
+  return out;
+}
+
+// Apply split background + border to a DOM element
+// mode: 'mini' (solid colours, left-to-right halves)
+//       'month' (soft tints, left-to-right halves + left border stripes)
+function applyMultiColor(el, types, mode){
+  if(!types.length) return;
+  const cols = types.map(t => CMAP[t] || CMAP.h);
+
+  if(mode === 'mini'){
+    // Solid split — diagonal halves for 2 colours, thirds for 3+
+    const n = cols.length;
+    if(n === 1){
+      el.style.background = cols[0].solid;
+      el.style.color = cols[0].text;
+    } else {
+      const pct = 100 / n;
+      const stops = cols.map((c,i) =>
+        `${c.solid} ${(i*pct).toFixed(1)}% ${((i+1)*pct).toFixed(1)}%`
+      ).join(', ');
+      el.style.background = `linear-gradient(135deg, ${stops})`;
+      // pick text colour of the first type
+      el.style.color = cols[0].text;
+    }
+  } else {
+    // Month view — tinted bg split + multi-stripe left border
+    const n = cols.length;
+    if(n === 1){
+      el.style.background = cols[0].tint;
+      el.style.borderLeft = `4px solid ${cols[0].border}`;
+    } else {
+      const pct = 100 / n;
+      const bgStops = cols.map((c,i) =>
+        `${c.tint} ${(i*pct).toFixed(1)}% ${((i+1)*pct).toFixed(1)}%`
+      ).join(', ');
+      el.style.background = `linear-gradient(to bottom, ${bgStops})`;
+      // Multi-stripe left border via repeating-linear-gradient
+      const bdrPct = 100 / n;
+      const bdrStops = cols.map((c,i) =>
+        `${c.border} ${(i*bdrPct).toFixed(1)}% ${((i+1)*bdrPct).toFixed(1)}%`
+      ).join(', ');
+      el.style.borderLeft = `4px solid transparent`;
+      el.style.backgroundImage =
+        `linear-gradient(to bottom, ${bgStops}), ` +
+        `linear-gradient(to bottom, ${bdrStops})`;
+      el.style.backgroundOrigin = 'border-box, border-box';
+      el.style.backgroundClip  = 'padding-box, border-box';
+      el.style.borderLeft = `4px solid transparent`;
+    }
+  }
+}
+
+// ── ANNUAL VIEW ───────────────────────────────────────────────────
+function buildAnnual(){
+  const wrap=document.getElementById('av');
+  wrap.innerHTML='';
+  for(let m=0;m<12;m++) wrap.appendChild(miniCard(2026,m));
+}
+
+function miniCard(y,m){
+  const card=document.createElement('div');
+  card.className='mc';
+
+  // Month title
+  const ttl=document.createElement('div');
+  ttl.className='mc-ttl'; ttl.textContent=MO[m];
+  card.appendChild(ttl);
+
+  // Vacation badge
+  const vacs=vacsInMonth(y,m);
+  if(vacs.length){
+    const badge=document.createElement('div');
+    badge.className='vbadge';
+    const mo=p2(m+1);
+    if(vacs.length===1){
+      const v=vacs[0];
+      badge.textContent=`🧳 ${v.name.split(' ')[0]} (${v.dS}–${v.dE})`;
+      const tip=`Férias neste mês:\n• ${v.name} – ${p2(v.dS)}/${mo} até ${p2(v.dE)}/${mo}`;
+      badge.addEventListener('mouseenter',e=>{e.stopPropagation();showT(tip);});
+    } else {
+      badge.textContent=`🧳 ${vacs.length} colaboradores de férias`;
+      const tip='Férias neste mês:\n'+vacs.map(v=>`• ${v.name} – ${p2(v.dS)}/${mo} até ${p2(v.dE)}/${mo}`).join('\n');
+      badge.addEventListener('mouseenter',e=>{e.stopPropagation();showT(tip);});
+    }
+    badge.addEventListener('mouseleave',hideT);
+    badge.addEventListener('click',e=>e.stopPropagation());
+    card.appendChild(badge);
+  }
+
+  // Mini grid
+  const g=document.createElement('div'); g.className='mg';
+  DW.forEach(d=>{const c=document.createElement('div');c.className='mdw';c.textContent=d[0];g.appendChild(c);});
+
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const c=document.createElement('div');c.className='md e';c.textContent='·';g.appendChild(c);}
+
+  for(let d=1;d<=days;d++){
+    const dow=new Date(y,m,d).getDay();
+    const key=k(y,m,d);
+    const ev=evs(y,m,d);
+    const types=uniqueTypes(ev);
+    const c=document.createElement('div');
+    c.className='md'; c.textContent=d;
+    if(dow===0) c.classList.add('su');
+    else if(dow===6) c.classList.add('sa');
+    if(key===TODAY){
+      c.classList.add('td');
+    } else if(types.length){
+      c.classList.add('has-ev');
+      applyMultiColor(c, types, 'mini');
+    }
+    if(ac && ev.some(e=>e.highlight)) c.classList.add('hld');
+    if(ev.length){
+      const tip=ev.map(e=>e.tip||e.lb).join('\n─────\n');
+      c.addEventListener('mouseenter',()=>showT(tip));
+      c.addEventListener('mouseleave',hideT);
+    }
+    g.appendChild(c);
+  }
+
+  card.appendChild(g);
+  card.addEventListener('click',()=>openM(y,m));
+  return card;
+}
+
+// ── MONTHLY VIEW ──────────────────────────────────────────────────
+function openM(y,m){
+  am={y,m};
+  document.getElementById('av').style.display='none';
+  document.getElementById('mv').style.display='block';
+  renderM(y,m);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeM(){
+  am=null;
+  document.getElementById('mv').style.display='none';
+  document.getElementById('av').style.display='grid';
+}
+
+function renderM(y,m){
+  const wrap=document.getElementById('mv');
+  wrap.innerHTML='';
+
+  // Header
+  const hdr=document.createElement('div'); hdr.className='mhdr';
+  const bb=document.createElement('button'); bb.className='btn-b'; bb.textContent='← Visão anual'; bb.onclick=closeM;
+  const ttl=document.createElement('div'); ttl.className='mttl';
+  ttl.innerHTML=`${MO[m]} <em>2026</em>`;
+  const ng=document.createElement('div'); ng.className='navg';
+  const bp=document.createElement('button'); bp.className='btn-n'; bp.textContent='‹';
+  bp.onclick=()=>{let nm=m-1,ny=y;if(nm<0){nm=11;ny--;}am={y:ny,m:nm};renderM(ny,nm);};
+  const bn=document.createElement('button'); bn.className='btn-n'; bn.textContent='›';
+  bn.onclick=()=>{let nm=m+1,ny=y;if(nm>11){nm=0;ny++;}am={y:ny,m:nm};renderM(ny,nm);};
+  ng.append(bp,bn); hdr.append(bb,ttl,ng); wrap.appendChild(hdr);
+
+  // Grid card
+  const card=document.createElement('div'); card.className='mgw';
+  const dr=document.createElement('div'); dr.className='mdr';
+  DW.forEach(d=>{const c=document.createElement('div');c.className='mdc';c.textContent=d;dr.appendChild(c);});
+  card.appendChild(dr);
+
+  const gr=document.createElement('div'); gr.className='mgrid';
+  const first=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  for(let i=0;i<first;i++){const c=document.createElement('div');c.className='mday emp';gr.appendChild(c);}
+
+  for(let d=1;d<=days;d++){
+    const dow=new Date(y,m,d).getDay();
+    const key=k(y,m,d);
+    const ev=evs(y,m,d);
+    const types=uniqueTypes(ev);
+
+    const cell=document.createElement('div'); cell.className='mday';
+    if(dow===0) cell.classList.add('s-su');
+    else if(dow===6) cell.classList.add('s-sa');
+    if(key===TODAY) cell.classList.add('tod');
+    if(types.length && key!==TODAY){
+      cell.classList.add('has-ev');
+      applyMultiColor(cell, types, 'month');
+    }
+
+    const dn=document.createElement('div'); dn.className='dn'; dn.textContent=d;
+    cell.appendChild(dn);
+
+    if(ev.length){
+      const cps=document.createElement('div'); cps.className='cps';
+      ev.forEach(e=>{
+        const cp=document.createElement('div');
+        cp.className=`cp ${e.t}${e.highlight?' hl':''}`;
+        cp.textContent=e.lb;
+        cps.appendChild(cp);
+      });
+      cell.appendChild(cps);
+      const tip=ev.map(e=>e.tip||e.lb).join('\n─────\n');
+      cell.addEventListener('mouseenter',()=>showT(tip));
+      cell.addEventListener('mouseleave',hideT);
+    }
+    gr.appendChild(cell);
+  }
+  card.appendChild(gr); wrap.appendChild(card);
+}
+
+// ── COLLABORATOR FILTER ───────────────────────────────────────────
+document.getElementById('csel').addEventListener('change',function(){
+  ac=this.value||null;
+  document.body.classList.toggle('hf',!!ac);
+  updateTag();
+  if(am) renderM(am.y,am.m); else buildAnnual();
+});
+
+function updateTag(){
+  const w=document.getElementById('tw'); w.innerHTML='';
+  if(!ac) return;
+  const tag=document.createElement('div'); tag.className='ctag';
+  tag.innerHTML=`👤 ${CO[ac].name} <button onclick="clrC()" title="Limpar filtro">✕</button>`;
+  w.appendChild(tag);
+}
+function clrC(){
+  ac=null; document.body.classList.remove('hf');
+  document.getElementById('csel').value=''; updateTag();
+  if(am) renderM(am.y,am.m); else buildAnnual();
+}
+
+// ── INIT ─────────────────────────────────────────────────────────
+buildAnnual();
+</script>
+</body>
+</html>
